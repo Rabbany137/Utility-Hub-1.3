@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Utility Hub | Daily Consumption &amp; Cost Tracker</title>
+    <meta
+      name="description"
+      content="Record and analyze daily utility consumption, operating hours, and cost across factories."
+    />
+    <meta property="og:title" content="Utility Hub" />
+    <meta
+      property="og:description"
+      content="Daily utility consumption, operating hours, and cost analytics across factories."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f8fafc" />
+    <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+    <script>
+      (function () {
+        try {
+          var raw = window.localStorage.getItem('utility_hub_theme_v1');
+          var parsed = raw ? JSON.parse(raw) : {};
+          var mode = parsed.themeMode || 'system';
+          var accent = parsed.accentTheme || 'teal';
+          var sysDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && sysDark);
+          var root = document.documentElement;
+          if (isDark) root.classList.add('dark');
+          else root.classList.remove('dark');
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          root.setAttribute('data-accent', accent);
+          if (parsed.compactDensity) {
+            root.setAttribute('data-density', 'compact');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#0c1424' : '#f8fafc');
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased">
+    <div id="root">
+      <div class="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200">
+        <div class="text-center">
+          <div class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100">
+            Utility Hub
+          </div>
+          <div class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+            Loading workspace...
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
